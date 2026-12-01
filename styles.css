@@ -321,6 +321,10 @@ textarea {
   object-position: center 42%;
 }
 
+.project-image-has-photo img.thumb-focus-low {
+  object-position: center 72%;
+}
+
 .project-image:not(.project-image-has-photo)::before {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 52%),
@@ -1131,7 +1135,7 @@ body.lightbox-open {
   object-fit: contain;
   cursor: zoom-in;
   border: 1px solid #000;
-  background: #0a0a0c;
+  background: transparent;
 }
 
 .reference-gallery-slide figcaption {
@@ -1146,6 +1150,7 @@ body.lightbox-open {
 
 .reference-gallery-arrow {
   position: absolute;
+  top: 50%;
   z-index: 2;
   display: inline-flex;
   align-items: center;

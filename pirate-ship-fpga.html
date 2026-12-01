@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Pirate Ship: two-player Battleship in Verilog on the DE1-SoC FPGA with PS/2 keyboard and VGA — by Junye Zhou."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Pirate Ship: FPGA Battleship | Junye</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="project-page portfolio-page">
+      <header class="portfolio-hero">
+        <a class="back-link back-link-ghost" href="index.html">Back to portfolio</a>
+
+        <p class="project-kicker">ECE241 / Digital Systems</p>
+        <h1 class="project-page-title">Pirate Ship: FPGA Battleship</h1>
+
+        <p class="project-caption">
+          <i>
+            Two-player Battleship in Verilog on the DE1-SoC — PS/2 keyboard,
+            dual 10×10 VGA grids, and pirate-themed art drawn for the board.
+          </i>
+        </p>
+
+        <div class="project-facts">
+          <span class="fact-pill">Junye Zhou · solo</span>
+          <span class="fact-pill">Nov 2026 – Dec 2026</span>
+          <span class="fact-pill">Verilog · Quartus · ModelSim</span>
+          <span class="fact-pill">DE1-SoC · PS/2 · VGA</span>
+        </div>
+      </header>
+
+      <section class="project-copy" id="overview">
+        <figure class="portfolio-figure video-figure">
+          <div class="video-wrapper">
+            <video controls playsinline preload="metadata">
+              <source
+                src="assets/pirate-ship-fpga/demo.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <figcaption>
+            Full playthrough on the DE1-SoC: placement, shots, and win LEDs.
+          </figcaption>
+        </figure>
+
+        <h2 class="project-section-title">What this was</h2>
+        <p>
+          Pirate Ship is a two-player Battleship game written in Verilog for the
+          Terasic DE1-SoC. A PS/2 keyboard drives the cursor; a 640×480 VGA
+          monitor shows two black 10×10 grids over a pirate ocean background I
+          drew in Photopea and converted to a
+          <code>.mif</code> framebuffer. The grids themselves are drawn in
+          hardware. Code lives in
+          <a
+            href="https://github.com/MoonlitJadeRabbit/pirate-ship-fpga"
+            target="_blank"
+            rel="noreferrer"
+            >MoonlitJadeRabbit/pirate-ship-fpga</a
+          >.
+        </p>
+        <p>
+          Each player places two hidden three-cell ships, then takes turns
+          firing at the opponent’s grid. Arrow keys move the cursor,
+          <strong>R</strong> rotates a ship, and
+          <strong>Enter</strong> confirms placement or a shot. A blue preview
+          shows where a ship will land; red marks a hit and green a miss. After
+          Enter, the turn passes. The first player to land all six hits wins —
+          board LEDs light, further shots are blocked, and
+          <strong>KEY0</strong> resets the game.
+        </p>
+
+        <figure class="portfolio-figure">
+          <div class="portfolio-figure-media">
+            <img
+              src="assets/pirate-ship-fpga/gameplay-monitor.png"
+              alt="Monitor showing Pirate Ship VGA output with two 10 by 10 grids over a pirate ocean background"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            Live VGA output: dual grids, hit/miss colours, and the pirate
+            background art.
+          </figcaption>
+        </figure>
+
+        <h2 class="project-section-title">How the hardware fits together</h2>
+        <p>
+          PS/2 scan codes go through a receiver into
+          <code>keyboard_decoder.v</code>, which pulses arrow keys into
+          <code>cursor_controller.v</code> and sends
+          <strong>R</strong> / <strong>Enter</strong> straight into the game
+          controller. <code>vga_demo_2.v</code> owns turns, placement, win
+          detect, and the 100-bit ship/shot maps for both grids. The VGA adapter
+          paints the three phases onto the monitor; winner LEDs light on the
+          board.
+        </p>
+
+        <div
+          class="figure-grid two-up"
+          data-gallery-label="Block diagrams"
+        >
+          <figure class="portfolio-figure">
+            <div class="portfolio-figure-media">
+              <img
+                src="assets/pirate-ship-fpga/game-flow.png"
+                alt="State flow diagram for placement, alternating fire turns, and game over"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Game flow: KEY0 reset → place ships → alternating fire → all six
+              hits → game over.
+            </figcaption>
+          </figure>
+          <figure class="portfolio-figure">
+            <div class="portfolio-figure-media">
+              <img
+                src="assets/pirate-ship-fpga/architecture.png"
+                alt="Detailed block diagram linking PS/2 keyboard, game control, ship maps, VGA, and LEDs"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Module map: keyboard path, game control, ship/shot bitmaps, VGA,
+              and winner LEDs.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="portfolio-figure">
+          <div class="portfolio-figure-media">
+            <img
+              src="assets/pirate-ship-fpga/background.png"
+              alt="Pirate Ship VGA background art with ocean, corner ships, and empty grid placeholders"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            Background PNG before the grids are drawn in — later converted to
+            <code>.mif</code> for the framebuffer. Ship and wave art from
+            Kenney’s Pirate Pack and OpenGameArt.
+          </figcaption>
+        </figure>
+
+        <h2 class="project-section-title">Bugs I hit (and fixed)</h2>
+        <p>
+          Releasing Enter could fire a second time because PS/2 sends
+          <code>5A</code> on press and <code>F0 5A</code> on release — the
+          decoder now remembers <code>F0</code> and ignores the next
+          <code>5A</code>. Overlapping ships were allowed until a
+          <code>placement_clear</code> check AND’d the preview mask with the
+          current player’s ship map. Vertical ships used the horizontal column
+          limit; <code>placement_fits</code> now checks row ≤&nbsp;7 for
+          vertical and column ≤&nbsp;7 for horizontal three-cell ships.
+        </p>
+        <p>
+          Two limits I did not fix this round: the other player still has to
+          look away during placement (no fog-of-war screen), and every ship is
+          locked to three cells — adding other lengths needs more map bookkeeping
+          than I shipped.
+        </p>
+
+        <h2 class="project-section-title">What I’d add next</h2>
+        <p>
+          More ship lengths with a clear “ship sunk” signal on the LEDs or HEX
+          displays, a PS/2 mouse path, separate start / play / end VGA screens,
+          on-screen turn prompts, and revealing the cells around a sunk ship.
+        </p>
+      </section>
+
+      <a class="back-link" href="index.html">Back to portfolio</a>
+    </main>
+
+    <script src="reference-gallery.js"></script>
+    <script src="image-lightbox.js"></script>
+  </body>
+</html>

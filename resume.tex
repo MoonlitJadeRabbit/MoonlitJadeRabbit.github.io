@@ -100,26 +100,19 @@
       {Drone Team Member}{Sep 2026 -- Present}
       {RSX Robotics for Space Exploration}{}
       \resumeItemListStart
-        \resumeItem{Developed a 6\,V buck-converter design for the gripper servo and a 19\,V buck-boost converter design to power the Jetson Nano. Prepared the schematics in KiCad}
-        \resumeItem{Review battery voltage limits and the power needs of onboard components to guide regulator selection and power distribution planning}
-        \resumeItem{Performed soldering work with the electrical subteam. Review UART connections and SiK/MAVLink telemetry for the Kakute H7 flight controller to support ongoing communications work}
+        \resumeItem{Designed a 6\,V buck converter for the gripper servo and a 19\,V buck-boost converter for the Jetson Nano. Created KiCad schematics for both circuits to document how each load is powered}
+        \resumeItem{Review the battery's operating voltage range and the power requirements of onboard components to guide regulator selection and plan power distribution across the drone's electrical system}
+        \resumeItem{Worked with the electrical subteam on the drone's hardware build, contributing hands-on soldering during assembly of the electrical system}
       \resumeItemListEnd
 
     \resumeSubheading
       {Team Lead}{Oct 2026}
       {Trench--Hydro One Innovation Sprint $|$ Winning Concept, 5th Place}{}
       \resumeItemListStart
-        \resumeItem{Led a 4-person team that proposed using electromagnetic and acoustic sensors to detect electrical discharges inside sealed capacitor voltage transformers}
-        \resumeItem{Used Python and openEMS, with support from AI coding tools, to simulate 300--700\,MHz electromagnetic signals through a simplified oil-filled model and examine the predicted fields at its outer housing}
-        \resumeItem{Evaluated detection thresholds in synthetic noise and interference tests; a higher threshold reduced false candidates from 8.93 to 1.02 per record, clarifying the trade-off between false alarms and missed pulses}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Praxis Design Team}{Feb 2026 -- Apr 2026}
-      {University of Toronto Praxis II}{}
-      \resumeItemListStart
-        \resumeItem{Designed a swim-training concept that uses a rotating drum to control rope resistance, targeting 8 levels (60--170\,N) for the Mississauga Aquatic Club}
-        \resumeItem{Compared designs for adjustability, ease of manufacture, and poolside safety using Pugh matrices. Wrote requirements and test plans, then presented the team's concept at the Praxis II Showcase}
+        \resumeItem{Led a 4-person team in developing a proposal to detect partial discharges inside sealed capacitor voltage transformers with electromagnetic and acoustic sensors}
+        \resumeItem{Simulated 300--700\,MHz electromagnetic signals with Python and openEMS, using a simplified oil-filled transformer model to examine the predicted fields at the outer housing}
+        \resumeItem{Tested detection thresholds at three input noise levels using 100 synthetic records per setting. Measured missed pulses and false candidates in records with injected pulses and interference}
+        \resumeItem{In the 15-microvolt noise test, raising the threshold cut mean false candidates from 8.93 to 1.02 per record and increased the share of injected pulses matched from 77.5 to 83 percent}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -131,13 +124,22 @@
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
-\section{Selected Project}
+\section{Selected Projects}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {\href{https://torontodropin.ca/}{Toronto Badminton Drop-in Finder Website}}{University of Toronto}
-      {\href{https://torontodropin.ca/}{torontodropin.ca}}{}
+      {Pirate Ship: FPGA Battleship}{Nov 2026 -- Dec 2026}
+      {University of Toronto ECE241 Digital Systems}{}
       \resumeItemListStart
-        \resumeItem{Developed a website using AI coding tools and City of Toronto open data to help badminton players find nearby community centres and track drop-in sessions, serving 70 daily users}
+        \resumeItem{Independently developed a two-player Battleship game in Verilog on the DE1-SoC FPGA with PS/2 keyboard controls and two 10-by-10 grids on a 640-by-480 VGA display}
+        \resumeItem{Implemented game state logic and 100-bit board maps for ship placement, overlap checks, shots, and wins}
+        \resumeItem{Verified rotation, overlap rejection, repeat shots, turn switching, and reset in ModelSim}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Toronto Badminton Drop-in Finder Website}{May 2026 -- Jun 2026}
+      {\href{https://torontodropin.ca/}{Site}}{}
+      \resumeItemListStart
+        \resumeItem{Developed a website using City of Toronto open data to help badminton players find nearby community centres and track drop-in sessions, serving 70 daily users}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
